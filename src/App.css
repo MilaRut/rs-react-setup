@@ -41,7 +41,8 @@ body {
 }
 
 .app__search,
-.app__results {
+.app__results,
+.app__saved {
   padding: 1.25rem;
   border: 1px solid #d9e2ec;
   border-radius: 12px;
@@ -157,4 +158,88 @@ body {
 
 .app__status {
   display: block;
+}
+
+.app__saved {
+  grid-column: 1 / -1;
+}
+
+.saved-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-list__item {
+  padding: 1rem;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  background-color: #f8fafc;
+}
+
+.saved-location__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.saved-location__header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.saved-location__units {
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.saved-location__status {
+  display: block;
+  margin: 0.4rem 0;
+  color: #0c4a6e;
+}
+
+.saved-location__error {
+  margin: 0.4rem 0;
+  color: #991b1b;
+}
+
+.saved-location__weather {
+  margin: 0.4rem 0;
+  color: #334155;
+}
+
+.saved-location__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.saved-location__actions button,
+.weather-card__save {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: #1f2933;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.saved-location__actions button:disabled,
+.weather-card__save:disabled {
+  color: #64748b;
+  background-color: #e2e8f0;
+  cursor: not-allowed;
+}
+
+.weather-card__save {
+  justify-self: start;
+  margin-top: 0.5rem;
 }

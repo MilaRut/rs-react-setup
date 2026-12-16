@@ -3,9 +3,11 @@ import { WeatherCard } from './WeatherCard';
 
 interface SearchResultsProps {
   search: SearchState;
+  onSave: () => void;
+  isSaved: boolean;
 }
 
-export function SearchResults({ search }: SearchResultsProps) {
+export function SearchResults({ search, onSave, isSaved }: SearchResultsProps) {
   if (search.status === 'idle') {
     return <p>No city searched yet. Enter a city above to get started.</p>;
   }
@@ -16,7 +18,13 @@ export function SearchResults({ search }: SearchResultsProps) {
 
   if (search.status === 'success') {
     return (
-      <WeatherCard place={search.place} weather={search.weather} units={search.request.units} />
+      <WeatherCard
+        place={search.place}
+        weather={search.weather}
+        units={search.request.units}
+        onSave={onSave}
+        isSaved={isSaved}
+      />
     );
   }
 

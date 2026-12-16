@@ -10,9 +10,9 @@ function jsonResponse(body: unknown, status = 200): Response {
   } as Response;
 }
 
-function geocodeBody(name = 'Paris', country = 'France') {
+function geocodeBody(name = 'Paris', country = 'France', latitude = 48.8566, longitude = 2.3522) {
   return {
-    results: [{ name, country, latitude: 48.8566, longitude: 2.3522 }],
+    results: [{ name, country, latitude, longitude }],
   };
 }
 
