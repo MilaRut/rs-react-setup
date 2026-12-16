@@ -56,7 +56,12 @@ function queueSearch(
 const paris = { name: 'Paris', country: 'France', latitude: 48.8566, longitude: 2.3522 };
 const oslo = { name: 'Oslo', country: 'Norway', latitude: 59.9139, longitude: 10.7522 };
 
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
 afterEach(() => {
+  window.localStorage.clear();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });

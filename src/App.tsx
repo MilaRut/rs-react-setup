@@ -4,8 +4,10 @@ import { fetchWeatherForCity, isAbortError, toUserMessage } from './api/weather'
 import { SavedLocations } from './components/SavedLocations';
 import { SearchBar } from './components/SearchBar';
 import { SearchResults } from './components/SearchResults';
-import { initialLocationsState, savedLocationsReducer } from './state/savedLocationsReducer';
+import { hydrateLocations, savedLocationsReducer } from './state/savedLocationsReducer';
 import type { LocationsAction } from './state/savedLocationsReducer';
+import { isSavedLocationList, SAVED_LOCATIONS_STORAGE_KEY } from './state/savedLocationsStorage';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import type { GeoPlace, SavedLocation, SearchRequest, SearchState, Units } from './types';
 import './App.css';
 
@@ -66,6 +68,23 @@ function removeLocation(dispatch: Dispatch<LocationsAction>, id: string) {
   dispatch({ type: 'remove', id });
 }
 
+function startSearch(
+  city: string,
+  units: Units,
+  setSearchRequest: Dispatch<SetStateAction<SearchRequest | null>>,
+  setSearch: Dispatch<SetStateAction<SearchState>>,
+): void {
+  const request: SearchRequest = { requestId: crypto.randomUUID(), city, units };
+  setSearchRequest(request);
+  setSearch({ status: 'loading', request });
+}
+
+function saveSearchResult(search: SearchState, dispatch: Dispatch<LocationsAction>): void {
+  if (search.status === 'success') {
+    dispatch({ type: 'add', location: createSavedLocation(search) });
+  }
+}
+
 function AppHeader() {
   return (
     <header className="app__header">
@@ -109,21 +128,25 @@ export function App() {
   const [units, setUnits] = useState<Units>('metric');
   const [searchRequest, setSearchRequest] = useState<SearchRequest | null>(null);
   const [search, setSearch] = useState<SearchState>({ status: 'idle' });
-  const [locationsState, dispatch] = useReducer(savedLocationsReducer, initialLocationsState);
+  const [storedLocations, setStoredLocations] = useLocalStorage<SavedLocation[]>(
+    SAVED_LOCATIONS_STORAGE_KEY,
+    [],
+    isSavedLocationList,
+  );
+  const [locationsState, dispatch] = useReducer(
+    savedLocationsReducer,
+    storedLocations,
+    hydrateLocations,
+  );
 
   useEffect(() => runSearch(searchRequest, setSearch), [searchRequest]);
 
-  function handleSearch(city: string) {
-    const request: SearchRequest = { requestId: crypto.randomUUID(), city, units };
-    setSearchRequest(request);
-    setSearch({ status: 'loading', request });
-  }
+  useEffect(() => {
+    setStoredLocations(locationsState.locations);
+  }, [locationsState.locations, setStoredLocations]);
 
-  function handleSave() {
-    if (search.status === 'success') {
-      dispatch({ type: 'add', location: createSavedLocation(search) });
-    }
-  }
+  const handleSearch = (city: string) => startSearch(city, units, setSearchRequest, setSearch);
+  const handleSave = () => saveSearchResult(search, dispatch);
 
   return (
     <div className="app">

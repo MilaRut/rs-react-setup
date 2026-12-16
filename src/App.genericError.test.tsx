@@ -9,7 +9,12 @@ vi.mock('./api/weather', async (importOriginal) => {
   return { ...actual, fetchWeatherForCity: fetchWeatherForCityMock };
 });
 
+beforeEach(() => {
+  window.localStorage.clear();
+});
+
 afterEach(() => {
+  window.localStorage.clear();
   fetchWeatherForCityMock.mockReset();
 });
 
