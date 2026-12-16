@@ -26,3 +26,15 @@ export interface GeoPlace {
   country?: string;
   admin1?: string;
 }
+
+export interface SearchRequest {
+  requestId: string;
+  city: string;
+  units: Units;
+}
+
+export type SearchState =
+  | { status: 'idle' }
+  | { status: 'loading'; request: SearchRequest }
+  | { status: 'success'; request: SearchRequest; place: GeoPlace; weather: Weather }
+  | { status: 'error'; request: SearchRequest; error: string };
