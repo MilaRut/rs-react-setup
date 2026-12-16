@@ -8,12 +8,17 @@ const BUSY_ERROR = 'The weather service is busy. Please try again in a moment.';
 const UNAVAILABLE_ERROR = 'The weather service is temporarily unavailable. Please try again later.';
 const UNEXPECTED_ERROR =
   'The weather service returned an unexpected response. Please try again later.';
+const GENERIC_ERROR = 'Something went wrong while loading the weather. Please try again.';
 
 export class WeatherError extends Error {
   constructor(message: string) {
     super(message);
     this.name = 'WeatherError';
   }
+}
+
+export function toUserMessage(error: unknown): string {
+  return error instanceof WeatherError ? error.message : GENERIC_ERROR;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -24,7 +29,7 @@ function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
 }
 
-function isAbortError(error: unknown): boolean {
+export function isAbortError(error: unknown): boolean {
   return (
     (error instanceof DOMException && error.name === 'AbortError') ||
     (isRecord(error) && error.name === 'AbortError')
